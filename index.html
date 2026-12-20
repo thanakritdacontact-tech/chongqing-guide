@@ -119,7 +119,7 @@ function requested(){
  const s=location.hash.slice(1),m=/^p(\d{1,2})$/.exec(s);
  return m?limit(+m[1]):Object.hasOwn(alias,s)?alias[s]:1;
 }
-function source(i){return data.scans?.[i-1]||'pages/p'+i+'.webp'}
+function source(i){return data.scans?.[i-1]||'pages/p'+i+'.webp'+(i===8?'?v=0830':'')}
 function linkName(t){
  if(typeof t==='number')return 'หน้า '+t+' · '+data.titles[t-1];
  if(t.startsWith('tel:'))return 'โทรศัพท์';
@@ -255,4 +255,4 @@ addEventListener('resize',()=>{if(ww!==window.innerWidth){ww=window.innerWidth;s
 addEventListener('beforeprint',()=>{for(const img of stack.querySelectorAll('img'))img.loading='eager'});
 mount();route();
 </script>
-<script defer src="guide.js"></script></body></html>
+<script defer src="guide.js?v=0830"></script></body></html>
